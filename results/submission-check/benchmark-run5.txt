@@ -1,0 +1,35 @@
+Initialize CPU backend: 0.002655 s
+CPU: AMD EPYC 9334 32-Core Processor; affinity: 1; devices: [CpuDevice(id=0)]
+Read and parse public inputs: 0.001690 s
+Build optical setup and prepare inputs: 0.096075 s
+Workload: 101 frequencies; 193 physical design variables; no optimizer
+Forward: trace / lower: 0.004042 s
+Forward: compile: 0.005261 s
+Forward simulation + AD residuals: 0.095365 s
+Sensitivity: trace / lower: 0.019311 s
+Sensitivity: compile: 0.079627 s
+Sensitivity, powers and scalar loss: 0.000938 s
+Gradient: trace / lower: 0.007495 s
+Gradient: compile: 0.038744 s
+Reverse-mode gradient: 0.040338 s
+Transfer results to host: 0.000168 s
+Complete first-run total (excluding validation): 0.652811 s
+Forward: 0.084813 s
+Sensitivity: 0.000933 s
+Gradient: 0.036446 s
+Host transfer: 0.000121 s
+Repeat 01/3: 0.122313 s
+Forward: 0.081081 s
+Sensitivity: 0.000949 s
+Gradient: 0.036719 s
+Host transfer: 0.000116 s
+Repeat 02/3: 0.118864 s
+Forward: 0.076441 s
+Sensitivity: 0.000953 s
+Gradient: 0.035456 s
+Host transfer: 0.000116 s
+Repeat 03/3: 0.112966 s
+Validating outputs, reference sensitivity and finite-difference gradient...
+PASS: reference sensitivity and gradient spot check; full runtime median 0.118864 s
+JSON: /workspace/scratch/t8-out/B-5.json
+Plot: /workspace/scratch/t8-out/B-5.png

@@ -1,0 +1,43 @@
+New optical topologies of the kind the final evaluation uses (random UIFO grids, like the first benchmark's 3x3 grid)
+
+Feyer: "our code will be evaluated on an unknown optical topology similar to the one from the first benchmark".
+Each grid comes from the repository's own generator, differometor.setups.uifo(size, random=True, random_seed=seed).
+It is saved and reloaded as a fixture exactly the way benchmark.py loads its setup, with its optimizable values
+perturbed inside their bounds, and evaluated at the benchmark's 101 frequencies (800-3000 Hz).
+AMD EPYC 9334, one logical CPU, final code (commit 552050e), 22 Nov 2026.
+
+1. New engine vs the original code, every output and the full gradient
+$ python scripts/check_topologies.py --write-fixtures DIR
+  (strict thresholds: |dlog sens| < 1e-6, gradient < 1e-5; "fast" = the NumPy host engine, not the JAX fallback,
+   was used; times are in-process, first call including compilation)
+
+uifo-3x3-seed1       FAIL n= 771 vars=193 fast=True  |dlog sens| 2.1e-06  carrier 8.7e-16 signal 9.8e-10 noise 3.4e-13  grad 7.5e-08  time 19.5s -> 0.29s
+uifo-3x3-seed2       ok   n= 749 vars=192 fast=True  |dlog sens| 1.1e-08  carrier 1.3e-15 signal 8.8e-10 noise 2.8e-12  grad 7.7e-11  time 18.5s -> 0.24s
+uifo-3x3-seed3       ok   n= 751 vars=197 fast=True  |dlog sens| 1.4e-11  carrier 1.6e-15 signal 4.8e-12 noise 5.2e-15  grad 4.8e-12  time 18.6s -> 0.23s
+uifo-3x3-seed4       ok   n= 769 vars=191 fast=True  |dlog sens| 7.7e-09  carrier 5.7e-16 signal 2.8e-10 noise 1.9e-12  grad 5.9e-10  time 19.3s -> 0.28s
+uifo-3x3-seed5       ok   n= 751 vars=194 fast=True  |dlog sens| 2.1e-11  carrier 1.8e-15 signal 7.0e-10 noise 7.4e-11  grad 3.0e-11  time 18.3s -> 0.24s
+uifo-3x3-seed6       ok   n= 769 vars=194 fast=True  |dlog sens| 4.9e-08  carrier 1.0e-15 signal 1.1e-11 noise 1.5e-13  grad 1.4e-09  time 19.3s -> 0.28s
+uifo-3x3-seed7       ok   n= 771 vars=194 fast=True  |dlog sens| 1.7e-09  carrier 1.2e-15 signal 2.1e-09 noise 5.1e-12  grad 1.4e-10  time 19.1s -> 0.29s
+uifo-3x3-seed8       ok   n= 747 vars=187 fast=True  |dlog sens| 2.9e-11  carrier 1.2e-15 signal 7.8e-10 noise 1.2e-14  grad 4.3e-13  time 18.7s -> 0.25s
+uifo-2x2-seed1       ok   n= 393 vars=100 fast=True  |dlog sens| 3.3e-10  carrier 0.0e+00 signal 1.9e-09 noise 8.5e-14  grad 1.5e-11  time 11.1s -> 0.23s
+uifo-2x2-seed2       ok   n= 373 vars=101 fast=True  |dlog sens| 2.8e-11  carrier 3.5e-16 signal 9.6e-11 noise 1.4e-11  grad 5.0e-12  time 10.7s -> 0.19s
+uifo-4x4-seed1       ok   n=1275 vars=312 fast=True  |dlog sens| 6.9e-09  carrier 2.0e-15 signal 2.3e-09 noise 2.7e-11  grad 2.5e-10  time 46.0s -> 0.40s
+10 match the original, 0 degenerate (original not finite, same pattern), 1 failed
+TOPOLOGIES FAIL
+
+   The one strict-threshold failure (3x3 seed 1, a two-detector balanced readout) is inside Feyer's 1e-5 tolerance.
+   Step 2 shows that the original code is the inaccurate one there.
+
+2. Accuracy against a high-precision reference (residuals in 80-bit extended precision, as in scripts/roundoff_study.py)
+   max |log sensitivity - reference| over 101 frequencies:
+   uifo-3x3-seed1:  original 2.1e-06   standard dense solve with our assembly 7.7e-13   ours 5.4e-13
+   uifo-3x3-seed6:  original 4.9e-08   standard dense solve with our assembly 5.0e-12   ours 5.2e-12
+   Both are balanced-readout grids (two detectors): the detected signal s0 - s1 nearly cancels, and the original
+   loses digits. Any accurate solver differs from the original there by the same amount.
+
+3. Complete first-run time, benchmark.py's timing scope, fresh process (scripts/benchmark_setup.py --setup FIXTURE)
+   uifo-3x3-seed1   original 35.492 s   ours 0.661 s   53.7x
+   uifo-3x3-seed2   original 34.919 s   ours 0.662 s   52.7x
+   uifo-3x3-seed3   original 35.232 s   ours 0.655 s   53.8x
+   benchmark_setup.py's finite-difference spot check reports fd=False for both the original and ours on these
+   grids (default values from the random generator). That is a property of these setups, not of the engine.

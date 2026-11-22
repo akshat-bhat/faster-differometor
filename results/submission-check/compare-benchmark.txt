@@ -1,0 +1,8 @@
+array         worst_ratio    norm_rel     max_abs  pass
+carrier          6.89e-06    4.31e-12    1.32e-08  True
+signal              0.151    7.15e-08    9.91e+15  True
+noise              0.0754    2.44e-08    8.12e-17  True
+sensitivity        0.0669    3.47e-09     9.4e-33  True
+powers           6.95e-06    6.45e-12    2.34e-05  True
+gradient            0.376    8.72e-08     0.00518  True
+ARRAYS PASS

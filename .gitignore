@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+benchmark*.json
+benchmark*.png
+benchmark*.pdf
+benchmark*.svg
+*.npz
+examples/results/
+
+# Secrets
+.env
+.env.*
+
+# Keep submission results (overrides benchmark*/npz ignores above)
+!results/
+!results/**
+
+# Harness scratch (per-run logs, worktrees for parallel experiments)
+runs/
+.worktrees/
+wheels/

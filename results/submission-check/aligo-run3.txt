@@ -1,0 +1,35 @@
+Initialize CPU backend: 0.002642 s
+CPU: AMD EPYC 9334 32-Core Processor; affinity: 1; devices: [CpuDevice(id=0)]
+Read and parse public inputs: 0.000227 s
+Build optical setup and prepare inputs: 0.072585 s
+Workload: 101 frequencies; 29 physical design variables; no optimizer
+Forward: trace / lower: 0.004165 s
+Forward: compile: 0.005361 s
+Forward simulation + AD residuals: 0.021830 s
+Sensitivity: trace / lower: 0.018921 s
+Sensitivity: compile: 0.082087 s
+Sensitivity, powers and scalar loss: 0.000747 s
+Gradient: trace / lower: 0.007452 s
+Gradient: compile: 0.038718 s
+Reverse-mode gradient: 0.005794 s
+Transfer results to host: 0.000119 s
+Complete first-run total (excluding validation): 0.521729 s
+Forward: 0.014622 s
+Sensitivity: 0.000489 s
+Gradient: 0.005848 s
+Host transfer: 0.000092 s
+Repeat 01/3: 0.021050 s
+Forward: 0.014786 s
+Sensitivity: 0.000459 s
+Gradient: 0.005166 s
+Host transfer: 0.000077 s
+Repeat 02/3: 0.020488 s
+Forward: 0.013589 s
+Sensitivity: 0.000448 s
+Gradient: 0.004639 s
+Host transfer: 0.000078 s
+Repeat 03/3: 0.018754 s
+Validating outputs, reference sensitivity and finite-difference gradient...
+PASS: reference sensitivity and gradient spot check; full runtime median 0.020488 s
+JSON: /workspace/scratch/t8-out/B-aligo-3.json
+Plot: /workspace/scratch/t8-out/B-aligo-3.png

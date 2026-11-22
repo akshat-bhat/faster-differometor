@@ -1,0 +1,32 @@
+Feyer's second benchmark: python benchmark_aligo.py --cpus 1 --repeats 3   (aLIGO: mirror mechanics + squeezing,
+101 frequencies 20-5000 Hz, 29 design variables, log-sensitivity tolerance 1e-6)
+AMD EPYC 9334, one logical CPU, 3 fresh processes each, run one at a time on the same core.
+"original" = Feyer commit 83f8d2f (unmodified simulator + new harness); "ours" = our main with the same harness.
+
+                       run 1      run 2      run 3      median    max |log err| vs reference   check
+original               21.006 s   21.019 s   20.959 s   21.006 s  1.23e-10                     PASS
+ours                    0.624 s    0.600 s    0.609 s    0.609 s  3.78e-11                     PASS
+speedup                                                  34.5x
+warm evaluation         0.139 s -> 0.021 s (median of 3 warm repeats)
+
+$ python scripts/compare.py ours.npz --baseline original.npz
+array         worst_ratio    norm_rel     max_abs  pass
+carrier                 0           0           0  True
+signal           0.000371    2.26e-11    1.22e+05  True
+noise            8.72e-05    3.18e-12    6.32e-22  True
+sensitivity      8.73e-05    3.17e-12    1.28e-34  True
+powers                  0           0           0  True
+gradient         6.57e-05    6.98e-12    2.27e-07  True
+ARRAYS PASS
+
+Phases, ours (s): imports 0.264, build 0.075, forward trace+compile 0.010, forward 0.022, sensitivity trace+compile 0.157,
+gradient trace+compile 0.071, gradient 0.006  -> 0.42 s of 0.61 s is import jax + XLA compiling benchmark.py's readout.
+
+Same harness, original benchmark.py (grid setup), ours: 0.735 / 0.739 / 0.740 s, PASS (unchanged by the harness refactor).
+
+Final code (commit 552050e, XLA backend optimization level 0), fresh clone and fresh venv, 22 Nov 2026:
+                       run 1      run 2      run 3      median    max |log err| vs reference   check
+ours (final)            0.523 s    0.519 s    0.522 s    0.522 s  3.78e-11                     PASS
+speedup vs 21.006 s                                      40.3x
+original, same fresh environment (one process): 20.831 s, PASS; all arrays vs it: ARRAYS PASS
+(details: results/submission-check/)

@@ -1,0 +1,6 @@
+Setup: 0.452 s
+Compilation: 0.063 s
+Simulation + sensitivity + gradient: 0.325 s
+Total: 0.841 s
+Frequencies: 101; gradient values: 193
+Mean log sensitivity relative to reference: 9.723e-08

@@ -1,0 +1,8 @@
+array         worst_ratio    norm_rel     max_abs  pass
+carrier                 0           0           0  True
+signal                  0           0           0  True
+noise                   0           0           0  True
+sensitivity             0           0           0  True
+powers                  0           0           0  True
+gradient                0           0           0  True
+ARRAYS PASS

@@ -1,0 +1,15 @@
+# Scripts run on Linux: keep LF endings regardless of the Windows checkout setting
+*.sh text eol=lf
+*.py text eol=lf
+
+# Internal team documents and presentation assets: kept in the team repository,
+# left out of `git archive`, which builds the submission zip.
+CLAUDE.md export-ignore
+PLAN.md export-ignore
+DEV_PLAN.md export-ignore
+JUDGES_QA.md export-ignore
+PRESENTATION.md export-ignore
+scripts/setup_instance.sh export-ignore
+scripts/make_charts.py export-ignore
+results/charts export-ignore
+results/signal-pattern.npz export-ignore
