@@ -6,7 +6,7 @@
 
 | The challenge asks for | Where it is |
 |---|---|
-| Code | `differometor/`, the only folder we changed. `git diff 83f8d2f -- differometor/` shows every change against Feyer's latest commit. |
+| Code | `differometor/`, the only folder we changed. To see every change against Feyer's latest commit (`83f8d2f` in Feyer's repository), see [Reproduce](#reproduce). |
 | Before/after timing reports and plots | `results/benchmark-baseline.json` and `.png` (before), `results/benchmark-final.json` and `.png` (after). aLIGO: `results/benchmark-aligo-baseline.*` and `results/benchmark-aligo-final.*`. Re-run of the submitted commit from a fresh clone: `results/submission-check/`. |
 | Reproduction commands | [Reproduce](#reproduce) |
 | Short note on approach and correctness checks | [Short note](#short-note) below; details in the sections after it |
@@ -193,7 +193,12 @@ python scripts/benchmark_setup.py --cpus 1 --variation 1 --save-arrays ours.npz 
 #   (run the same command with the original simulator on PYTHONPATH, then: python scripts/compare.py ours.npz --baseline original.npz)
 # Our harness: 3 fresh processes pinned to one core + full array check + ledger row
 python scripts/bench.py --tag final --core 2
+# Every change to the simulator, against Feyer's latest commit:
+git clone https://github.com/feyerlabs/start-hack-munich-2026.git feyer && git -C feyer checkout 83f8d2f
+git diff --no-index feyer/differometor differometor
 ```
+
+**Commit hashes.** This public repository is a single squashed snapshot of the submitted commit `552050e`. The hashes in this document and in `results/` come from our development history, or from Feyer's repository where marked as Feyer's, so `git` here doesn't know them. Baseline `807323f` is the unmodified upstream simulator, and the code under `differometor/` is that of `552050e`.
 
 ## What we learned
 

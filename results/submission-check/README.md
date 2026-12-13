@@ -2,7 +2,7 @@
 
 We cloned the commit we submit into an empty folder and installed it exactly as Feyer's README says, into a new virtual environment. Then we ran both benchmarks and all our checks. Nothing from our development environment was reused.
 
-- **Commit:** `552050e`. The simulator code (`differometor/`) is identical to the final submission; later commits change only documentation and results.
+- **Commit:** `552050e`. The simulator code (`differometor/`) is identical to the final submission; later commits change only documentation and results. The public repository is a squashed snapshot of this commit, so the hashes here come from our development history and Feyer's repository and don't resolve in it.
 - **Machine:** AMD EPYC 9334, pinned to one logical CPU (`taskset` plus `--cpus 1`), one run at a time.
 - **Software:** Python 3.12, packages from `requirements.txt` (jax 0.9.0, jaxlib 0.9.0, numpy 2.5.5, scipy 1.18.1).
 - **Date:** 22 November 2026.
