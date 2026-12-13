@@ -2,6 +2,8 @@
 
 Development record for the team and our partners: what we did, in what order, why, and how we know it is correct. The judge-facing summary is [SUBMISSION.md](SUBMISSION.md). Every number below comes from fresh processes pinned to one core on the same machine, and all of them are in [results/](results/).
 
+Commit hashes refer to our development history and Feyer's challenge repository ("upstream" below). This public repository is a single squashed snapshot of the submitted commit `552050e`, so those hashes don't resolve here.
+
 ## TL;DR
 
 | | Value |

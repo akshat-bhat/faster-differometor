@@ -1,7 +1,8 @@
 {
   "upstream_repository": "https://github.com/artificial-scientist-lab/Differometor",
   "upstream_commit": "b0dc7c79e7c72a1b010174f6bdcad01efa51d6ff",
-  "simulator_modified": false,
+  "simulator_modified": true,
+  "note": "The hashes below are those of Feyer's original, unmodified files. This repository changes differometor/ (see SUBMISSION.md); the fixtures are unchanged.",
   "challenge": "Feyer \u2014 Faster Physics, START Hack Munich 2026",
   "files": {
     "differometor/__init__.py": "505d559d5a17409680a91f555882edf23f78cbb7c98ee28845018fa9bfeba7e7",
